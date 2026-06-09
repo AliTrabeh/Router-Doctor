@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Router Doctor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="topbar">
+            <div>
+                <p class="eyebrow">AI Network Doctor</p>
+                <h1>Router Doctor</h1>
+            </div>
+            <button id="runCheckButton" class="primary-button" type="button">Run Health Check</button>
+        </section>
+
+        <section id="emptyState" class="empty-state hidden">
+            <h2>No health data yet</h2>
+            <p>Run a health check to measure internet connection, ping, packet loss, DNS, and speed.</p>
+        </section>
+
+        <section id="statusPanel" class="status-panel">
+            <div>
+                <p class="label">Overall Status</p>
+                <div class="status-line">
+                    <span id="statusDot" class="status-dot"></span>
+                    <span id="overallStatus" class="overall-status">Loading</span>
+                </div>
+                <p id="lastUpdated" class="muted"></p>
+            </div>
+            <div class="diagnosis-box">
+                <p class="label">Likely Problem</p>
+                <p id="likelyCause">Loading latest diagnosis...</p>
+            </div>
+        </section>
+
+        <section class="content-grid">
+            <section>
+                <div class="section-heading">
+                    <h2>Health Checks</h2>
+                    <p id="loadingText" class="muted"></p>
+                </div>
+                <div id="cards" class="cards"></div>
+            </section>
+
+            <aside class="actions-panel">
+                <h2>Fix Plan</h2>
+                <ol id="actionsList"></ol>
+            </aside>
+        </section>
+
+        <section class="fix-tools-panel">
+            <div class="section-heading">
+                <div>
+                    <h2>Fix Tools</h2>
+                    <p class="muted">Safe local actions the agent can run from Windows.</p>
+                </div>
+                <p id="fixStatusText" class="muted"></p>
+            </div>
+            <div class="fix-grid">
+                <button class="secondary-button" data-fix="detect_gateway" type="button">Detect Router IP</button>
+                <button class="secondary-button" data-fix="flush_dns" type="button">Flush DNS Cache</button>
+                <button class="secondary-button" data-fix="renew_ip" type="button">Renew IP Lease</button>
+                <button class="secondary-button" data-fix="show_network_processes" type="button">Show Network Apps</button>
+            </div>
+            <div class="fix-history">
+                <h3>Recent Fix Attempts</h3>
+                <div id="fixHistoryList" class="fix-history-list"></div>
+            </div>
+        </section>
+
+        <section class="details-panel">
+            <h2>Check Details</h2>
+            <div id="detailsList" class="details-list"></div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
